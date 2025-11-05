@@ -1,3 +1,4 @@
+"use client";
 import { Github } from "lucide-react";
 import Image from "next/image";
 
@@ -16,7 +17,7 @@ export default function Banner() {
       <div className="relative z-10 flex items-center min-h-screen">
         <div className="container mx-auto px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
-          <div className="space-y-8 max-w-xl">
+          <div className="space-y-8 w-full lg:max-w-xl">
             {/* Logo */}
             <div className="space-y-2">
               <Image
@@ -41,12 +42,25 @@ export default function Banner() {
 
             {/* Buttons */}
             <div className="flex gap-4">
-              <button className="px-10 py-3 border-2 border-white text-white rounded-full hover:border-primary/50 hover:bg-primary/50 hover:text-white transition-all font-medium uppercase text-sm">
+              <button
+                onClick={() => {
+                  window.scrollBy({
+                    top: 650,
+                    behavior: "smooth",
+                  });
+                }}
+                className="px-10 py-3 border-2 border-white text-white rounded-full hover:border-primary/50 hover:bg-primary/50 hover:text-white transition-all font-medium uppercase text-sm"
+              >
                 EXPLORE
               </button>
-              <button className="px-10 py-3 bg-red-600 text-white rounded-full hover:bg-red-700 transition-all font-medium uppercase text-sm">
+              <a
+                href="https://github.com/ISHANTBHATT/Star-Wars-Character-api-test"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-10 py-3 bg-red-600 text-white rounded-full hover:bg-red-700 transition-all font-medium uppercase text-sm"
+              >
                 <Github className="inline-block mr-2" /> GITHUB
-              </button>
+              </a>
             </div>
           </div>
         </div>
